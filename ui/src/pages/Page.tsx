@@ -1,5 +1,6 @@
 import { useState, useEffect, useContext } from 'react'
 import Input from 'antd/es/input/Input'
+import { message } from 'antd'
 
 import { TransportContext } from '../transports/TransportProvider'
 
@@ -18,10 +19,15 @@ export function Page() {
   }
 
   const onPressEnter = async () => {
-    await serverSystemTransport?.postSystemConfig(JSON.parse(config))
+    try {
+      const parsed = JSON.parse(config)
+      await serverSystemTransport?.postSystemConfig(parsed)
 
-    const savedConfig = await serverSystemTransport?.getSystemConfig()
-    setConfig(JSON.stringify(savedConfig ?? ''))
+      const savedConfig = await serverSystemTransport?.getSystemConfig()
+      setConfig(JSON.stringify(savedConfig ?? ''))
+    } catch (e) {
+      message.error('Invalid JSON')
+    }
   }
 
   return (
