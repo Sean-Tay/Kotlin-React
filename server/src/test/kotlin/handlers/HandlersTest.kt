@@ -1,4 +1,4 @@
-package handlers
+package org.sean_tay.kotlin_react.handlers
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.natpryce.hamkrest.assertion.assertThat
