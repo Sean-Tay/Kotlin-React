@@ -7,25 +7,26 @@ import org.http4k.core.Status
 import org.http4k.routing.RoutingHttpHandler
 import org.http4k.routing.bind
 import org.http4k.routing.routes
+import java.util.concurrent.atomic.AtomicReference
 
 fun systemHandler(): RoutingHttpHandler {
     val objectMapper = ObjectMapper()
-    var inMemoryObject = mapOf<String, Any?>()
+    val inMemoryObject = AtomicReference<Map<String, Any?>>(mapOf())
 
     return routes(
         "/config" bind Method.GET to { req ->
             Response(Status.OK)
                 .header("Content-Type", "application/json;charset=utf-8")
-                .body(objectMapper.writeValueAsString(inMemoryObject))
+                .body(objectMapper.writeValueAsString(inMemoryObject.get()))
         },
         "/config" bind Method.POST to { req ->
             try {
                 val newObject = objectMapper.readValue(req.bodyString(), Map::class.java)
-                inMemoryObject = newObject as Map<String, Any?>
+                inMemoryObject.set(newObject as Map<String, Any?>)
 
                 Response(Status.OK)
                     .header("Content-Type", "application/json;charset=utf-8")
-                    .body(objectMapper.writeValueAsString(inMemoryObject))
+                    .body(objectMapper.writeValueAsString(inMemoryObject.get()))
             } catch (e: Exception) {
                 Response(Status.BAD_REQUEST).body(e.toString())
             }
