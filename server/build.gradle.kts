@@ -58,7 +58,7 @@ tasks.register<Sync>("moveUiDist") {
 tasks.findByName("npm_run_build")?.dependsOn("npmInstall")
 tasks.findByName("moveUiDist")?.dependsOn("npm_run_build")
 
-tasks.create("buildUi").dependsOn("moveUiDist")
+tasks.register("buildUi").configure { dependsOn("moveUiDist") }
 
 // uberJar
 
